@@ -49,14 +49,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 0;
+      padding: 14px 0;
       gap: 16px;
     }
     .brand {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
       color: var(--ink);
+    }
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
     }
     .brand strong { font-size: 1.05rem; letter-spacing: -0.02em; color: var(--primary); }
     .brand span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -227,6 +239,7 @@
         border-bottom: 1px solid var(--border);
       }
       .nav-links.open { display: flex; }
+      .brand-logo { height: 38px; }
     }
   </style>
 </head>
@@ -234,8 +247,11 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#">
-        <strong>MK Hiring Solutions Pvt Ltd</strong>
-        <span>Building Careers · Empowering Companies</span>
+        <img src="MK%20Logo.jpg" alt="MK Hiring Solutions Logo" class="brand-logo" />
+        <div class="brand-text">
+          <strong>MK Hiring Solutions Pvt Ltd</strong>
+          <span>Building Careers · Empowering Companies</span>
+        </div>
       </a>
       <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
       <ul class="nav-links" id="navLinks">
@@ -252,7 +268,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="badge">Established 2026 · Workforce &amp; HR Solutions</span>
+          <span class="badge">Established 2026 · Workforce & HR Solutions</span>
           <h1>Building Careers.<br />Empowering Companies.</h1>
           <p>
             Consultative, strategic recruitment aligned with client and candidate goals—delivering
@@ -267,9 +283,9 @@
           <div class="stat-num">5+</div>
           <div>Dedicated Professionals</div>
           <ul>
-            <li>Founding partners &amp; HR recruitment specialists</li>
-            <li>Outsourced HR, policy &amp; lifecycle support</li>
-            <li>Rapid regional &amp; volume hiring execution</li>
+            <li>Founding partners & HR recruitment specialists</li>
+            <li>Outsourced HR, policy & lifecycle support</li>
+            <li>Rapid regional & volume hiring execution</li>
           </ul>
         </aside>
       </div>
@@ -278,7 +294,7 @@
     <section id="about">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">Who We Are &amp; Mission</div>
+          <div class="eyebrow">Who We Are & Mission</div>
           <h2>Meaningful Connections for Long-Term Growth</h2>
           <p class="muted">
             Right talent transforms businesses; right opportunities change lives.
@@ -305,7 +321,7 @@
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Our Core Services</div>
-          <h2>End-to-End Staffing &amp; Payroll</h2>
+          <h2>End-to-End Staffing & Payroll</h2>
         </div>
         <div class="grid-4">
           <article class="card">
@@ -379,7 +395,7 @@
             <span>Rigorous screening and candidate assessments.</span>
           </div>
           <div class="pill-item">
-            <strong>Speed &amp; Efficiency</strong>
+            <strong>Speed & Efficiency</strong>
             <span>Fast turnarounds without compromising quality.</span>
           </div>
           <div class="pill-item">
