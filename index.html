@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK Hiring Solutions Pvt Ltd | Building Careers, Empowering Companies</title>
+  <meta name="description" content="Established in 2026, MK Hiring Solutions Private Limited provides permanent staffing, contract staffing, temporary staffing, and payroll management." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand strong { font-size: 1.05rem; letter-spacing: -0.02em; color: var(--primary); }
+    .brand span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-outline { border: 1px solid var(--border); color: var(--ink); background: #fff; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      background: linear-gradient(135deg, #093256 0%, #0f4c81 60%, #0369a1 100%);
+      color: #fff;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero p { font-size: 1.08rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 28px; max-width: 58ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .stat-num { font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
+    .hero-card ul { list-style: none; margin-top: 18px; display: grid; gap: 10px; font-size: 0.95rem; }
+    .hero-card li::before { content: "✓ "; color: #7dd3fc; font-weight: 700; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-head { max-width: 64ch; margin-bottom: 36px; }
+    .eyebrow { color: var(--primary); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .muted { color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--primary); }
+    .card ul { margin-top: 12px; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; font-size: 0.94rem; }
+
+    .pill-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .pill-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .pill-item strong { display: block; color: var(--ink); margin-bottom: 4px; }
+    .pill-item span { color: var(--muted); font-size: 0.92rem; }
+
+    /* Contact */
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+    }
+    form { display: grid; gap: 14px; }
+    label { font-size: 0.88rem; font-weight: 600; display: grid; gap: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .form-note { font-size: 0.86rem; color: var(--muted); min-height: 20px; }
+
+    footer {
+      background: var(--ink);
+      color: #cbd5e1;
+      padding: 32px 0;
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    footer a { color: #fff; text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .contact-box { grid-template-columns: 1fr; }
+      .menu-btn { display: inline-block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <strong>MK Hiring Solutions Pvt Ltd</strong>
+        <span>Building Careers · Empowering Companies</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#clients">Clients</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a class="btn btn-primary" href="#contact">Partner With Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Established 2026 · Workforce &amp; HR Solutions</span>
+          <h1>Building Careers.<br />Empowering Companies.</h1>
+          <p>
+            Consultative, strategic recruitment aligned with client and candidate goals—delivering
+            reliable staffing and compliance support across fast-growing organizations.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Hire Talent</a>
+            <a class="btn btn-outline" href="#services">Explore Services</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="stat-num">5+</div>
+          <div>Dedicated Professionals</div>
+          <ul>
+            <li>Founding partners &amp; HR recruitment specialists</li>
+            <li>Outsourced HR, policy &amp; lifecycle support</li>
+            <li>Rapid regional &amp; volume hiring execution</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Who We Are &amp; Mission</div>
+          <h2>Meaningful Connections for Long-Term Growth</h2>
+          <p class="muted">
+            Right talent transforms businesses; right opportunities change lives.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Established in 2026</h3>
+            <p class="muted">Bridging exceptional talent with leading organizations through focused execution.</p>
+          </article>
+          <article class="card">
+            <h3>Comprehensive Services</h3>
+            <p class="muted">Customized workforce solutions engineered for diverse industries and scaling teams.</p>
+          </article>
+          <article class="card">
+            <h3>Client-Centric Vision</h3>
+            <p class="muted">Placements committed to long-term organizational growth and candidate success.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="background: #eef4f9;">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our Core Services</div>
+          <h2>End-to-End Staffing &amp; Payroll</h2>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <h3>Permanent Staffing</h3>
+            <p class="muted">Full-cycle hiring from entry-level roles to C-suite leadership.</p>
+          </article>
+          <article class="card">
+            <h3>Contract Staffing</h3>
+            <p class="muted">Flexible talent for specialized short-term projects.</p>
+          </article>
+          <article class="card">
+            <h3>Temporary Staffing</h3>
+            <p class="muted">Rapid deployment for peak workload coverage.</p>
+          </article>
+          <article class="card">
+            <h3>Payroll Management</h3>
+            <p class="muted">End-to-end compliance, tax, and payroll administration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="clients">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Active Clients</div>
+          <h2>Trusted Across High-Velocity Operations</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Zepto</h3>
+            <p class="muted">Fast-turnaround hiring for dark-store delivery networks.</p>
+            <ul>
+              <li>Rapid regional expansion support</li>
+              <li>High-efficiency operational sourcing</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Flipkart</h3>
+            <p class="muted">End-to-end recruitment across supply chain and tech.</p>
+            <ul>
+              <li>Seamless volume hiring spikes</li>
+              <li>Strict quality-of-hire standards</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>NXT Meal</h3>
+            <p class="muted">Specialized staffing for corporate dining and kitchen teams.</p>
+            <ul>
+              <li>Scalable multi-kitchen workforce</li>
+              <li>Rapid hospitality talent deployment</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us" style="background: #eef4f9;">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Why Choose Us</div>
+          <h2>Built for Speed, Quality, and Partnership</h2>
+        </div>
+        <div class="pill-list">
+          <div class="pill-item">
+            <strong>Industry Expertise</strong>
+            <span>Deep knowledge across specialized sectors.</span>
+          </div>
+          <div class="pill-item">
+            <strong>Quality Assurance</strong>
+            <span>Rigorous screening and candidate assessments.</span>
+          </div>
+          <div class="pill-item">
+            <strong>Speed &amp; Efficiency</strong>
+            <span>Fast turnarounds without compromising quality.</span>
+          </div>
+          <div class="pill-item">
+            <strong>Customized Solutions</strong>
+            <span>Tailored approaches for unique operational needs.</span>
+          </div>
+          <div class="pill-item">
+            <strong>Dedicated Partnership</strong>
+            <span>Long-term commitment driving mutual success.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Partner With Us</div>
+          <h2>Let’s Build Meaningful Connections</h2>
+          <p class="muted">Reach out for hiring mandates, outsourced HR, or payroll support.</p>
+        </div>
+        <div class="contact-box">
+          <div class="card">
+            <h3>Direct Contact</h3>
+            <p class="muted" style="margin-bottom: 16px;">
+              Outsourced HR services covering policy development, compliance, and full employee lifecycle management.
+            </p>
+            <p><strong>Email:</strong> <a href="mailto:mkhrsolution26@gmail.com">mkhrsolution26@gmail.com</a></p>
+            <p style="margin-top: 8px;"><strong>Phone:</strong> <a href="tel:+918088117513">8088117513</a></p>
+            <button class="btn btn-outline" id="copyEmailBtn" style="margin-top: 18px;" type="button">
+              Copy Email Address
+            </button>
+          </div>
+
+          <div class="card">
+            <h3>Send an Inquiry</h3>
+            <form id="inquiryForm">
+              <label>
+                Your Name / Company
+                <input type="text" id="name" required placeholder="e.g., Operations Team, Acme Retail" />
+              </label>
+              <label>
+                Service Needed
+                <select id="service">
+                  <option>Permanent Staffing</option>
+                  <option>Contract Staffing</option>
+                  <option>Temporary Staffing</option>
+                  <option>Payroll Management</option>
+                  <option>Outsourced HR</option>
+                </select>
+              </label>
+              <label>
+                Hiring Requirements
+                <textarea id="details" rows="4" required placeholder="Roles, locations, headcount, timeline..."></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">Prepare Email Inquiry</button>
+              <div class="form-note" id="formNote"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> MK Hiring Solutions Private Limited. All rights reserved.</div>
+      <div>
+        <a href="mailto:mkhrsolution26@gmail.com">mkhrsolution26@gmail.com</a> ·
+        <a href="tel:+918088117513">8088117513</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      const note = document.getElementById("formNote");
+      try {
+        await navigator.clipboard.writeText("mkhrsolution26@gmail.com");
+        note.textContent = "Copied mkhrsolution26@gmail.com to clipboard.";
+      } catch {
+        note.textContent = "Email: mkhrsolution26@gmail.com";
+      }
+    });
+
+    document.getElementById("inquiryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const service = document.getElementById("service").value;
+      const details = document.getElementById("details").value.trim();
+      const subject = encodeURIComponent(`Hiring Inquiry: ${service} - ${name}`);
+      const body = encodeURIComponent(`Name/Company: ${name}\nService: ${service}\n\nDetails:\n${details}`);
+      window.location.href = `mailto:mkhrsolution26@gmail.com?subject=${subject}&body=${body}`;
+      document.getElementById("formNote").textContent = "Opened your email client with the pre-filled inquiry.";
+    });
+  </script>
+</body>
+</html>
